@@ -121,7 +121,7 @@ There are multiple options for **Property Detail Page** in this section. To modi
 === "v4.5.1 and Later"
 
     !!! success "RealHomes Settings"
-        <span class="nav-step">Dashboard</span> ➤ <span class="nav-step">RealHomes</span> ➤ <span class="nav-step">Settings</span> ➤ <span class="nav-step">Property Detail Page</span> ➤ <span class="nav-step">Basic</span>
+        <span class="nav-step">Dashboard</span> ➤ <span class="nav-step">RealHomes</span> ➤ <span class="nav-step">Settings</span> ➤ <span class="nav-step">Property Settings</span> ➤ <span class="nav-step">Property Detail Page</span> ➤ <span class="nav-step">Basic</span>
 
 === "v4.5.0 and Earlier"
 
@@ -183,6 +183,41 @@ You can modify the labels of all the sections in the **Basic** section mentioned
 ![Basic Settings of Property Detail Page](images/single-property-page/description-and-other-labels.png)
 
 ![Basic Settings of Property Detail Page](images/single-property-page/child-properties-title.png)
+
+### **Group Property Features**
+
+!!! info "Important"
+    Group Property Features is introduced in RealHomes {== **v5.1.0** ==}.
+
+When a property has many features, you can show them in groups with a heading, for example **Swimming Pool** with *Pool Heating* and *Pool Cover* under it, instead of one long list. (Default: Disable)
+
+!!! success "RealHomes Settings"
+    <span class="nav-step">Dashboard</span> ➤ <span class="nav-step">RealHomes</span> ➤ <span class="nav-step">Settings</span> ➤ <span class="nav-step">Property Settings</span> ➤ <span class="nav-step">Property Detail Page</span> ➤ <span class="nav-step">Basic</span> ➤ <span class="nav-step">Group Property Features</span>
+
+![Group Property Features setting](images/single-property-page/group-property-features-setting.png)
+
+#### How to Group Features
+
+Groups come from the **parent** of each feature, so first give your features a parent:
+
+1. Go to **Dashboard ➤ Easy Real Estate ➤ Property Features**.
+2. Add a feature, or edit one, and choose its group in **Parent Property Feature**. For example, add *Pool Heating* with the parent **Swimming Pool**.
+3. Click **Add New Property Feature** (or **Update**).
+4. Edit your property and tick the features it has. You only need to tick the features themselves, such as *Pool Heating*. The group heading is added for you.
+5. Set **Group Property Features** to **Enable** and click **Save Changes**.
+
+![Parent Property Feature field](images/single-property-page/parent-property-feature.png)
+
+On the property page:
+
+![Grouped property features](images/single-property-page/grouped-property-features.jpg)
+
+- Every parent feature becomes a **group heading**, with its features listed under it.
+- Features that have no parent and no features under them are shown first, in a normal list without a heading.
+- If none of a property's features has a parent, the list looks the same as before.
+- Grouping works in the Classic, Modern and Ultra designs, and in the RealHomes Elementor **Property Features** widgets. In these widgets you can style the group headings in the **Style** tab.
+
+---
 
 ### **Open Graph Meta Tags**
 

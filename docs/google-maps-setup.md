@@ -49,7 +49,41 @@ Put this **API Key** in the **Maps** Settings of the **RealHomes** theme. Follow
     !!! info "Legacy Settings"
         <span class="nav-step">Dashboard</span> ➤ <span class="nav-step">Easy Real Estate</span> ➤ <span class="nav-step">Settings</span> ➤ <span class="nav-step">Maps** (tab)</span> ➤ <span class="nav-step">Google Maps API Key</span>
 
-    ![RealHomes Documentation](images/google-maps/google-maps-ere.png)---
+    ![RealHomes Documentation](images/google-maps/google-maps-ere.png)
+
+---
+
+### **Map ID and Advanced Map Markers**
+
+!!! info "Important"
+    Map ID and Advanced Map Markers are introduced in RealHomes {== **v5.0.0** ==}.
+
+Google now uses **Advanced Markers** for the pins on a map. They load faster and look sharper, and Google is replacing the old markers with them. RealHomes uses Advanced Markers by default, and they need a **Map ID**.
+
+!!! success "RealHomes Settings"
+    <span class="nav-step">Dashboard</span> ➤ <span class="nav-step">RealHomes</span> ➤ <span class="nav-step">Settings</span> ➤ <span class="nav-step">Maps</span>
+
+![Map ID and Advanced Map Markers settings](images/maps/google-maps-map-id-settings.png)
+
+- **Use Advanced Map Markers**: Turn Advanced Markers on or off. Turn it off only if you want to keep the old Google markers. (Default: On)
+- **Google Maps Map ID**: Paste the Map ID you create in the Google Cloud Console. It is required when Advanced Map Markers are on.
+
+#### How to Create a Map ID
+
+1. Open the [Map Management](https://console.cloud.google.com/google/maps-apis/studio/maps) page in the Google Cloud Console. Use the same project as your API key.
+2. Click **Create Map ID**.
+3. Enter a **Name**, for example *My RealHomes Website*.
+4. Set **Map type** to **JavaScript** and choose **Vector**.
+5. Click **Save**.
+6. Copy the **Map ID** and paste it into the **Google Maps Map ID** field in RealHomes, then click **Save Changes**.
+
+!!! note "No Map ID yet?"
+    If the **Google Maps Map ID** field is empty, your maps still work. RealHomes simply shows the classic Google markers until you add a Map ID.
+
+!!! tip "Map styles with a Map ID"
+    When a Map ID is used, Google ignores the **Google Maps Styles JSON** option. To change the map colours, style the map in the Google Cloud Console (**Map Styles**) and connect that style to your Map ID. The style then shows on your website without any code.
+
+---
 
 ### **Default Location for Maps on Single Property & Property Listing Pages**
 

@@ -75,6 +75,10 @@ nav:
           - Agency Demo: agency-demo-setup.md
           - Hotel Demo <span class='label'>New</span>: hotel-demo-setup.md
           - Ultra Elementor Widgets: ultra-elementor-widgets.md
+    - Dark Demos <span class='label'>New</span>:
+          - Import & Setup Guide: dark-demos-setup.md
+          - Single Property Landing Widgets: single-property-landing-widgets.md
+          - Single Agent Widgets: single-agent-widgets.md
     - Fusion Demo <span class='label'>New</span>:
           - Import & Setup Guide: fusion-demo-setup.md
     - CRM Demo <span class='label'>New</span>:
@@ -135,6 +139,7 @@ nav:
                 - Create Search Page: create-search-page.md
                 - Configure Properties Search: advance-search-setup.md
           - Instant Search Results: instant-search.md
+          - AI Search <span class='label'>New</span>: ai-search.md
     - Easy Real Estate:
           - Single Property (Ultra): single-property-elementor-ultra.md
           - Single Property (Modern): single-property-elementor-modern.md
@@ -208,6 +213,14 @@ nav:
           - Testimonials Widgets: testimonials-elementor-widgets.md
           - 'RH: Search Form': rh-search-form-widget.md
           - 'RH: Global Template': global-template-elementor-widget.md
+          - Single Property Landing Widgets <span class='label'>New</span>: single-property-landing-widgets.md
+          - Single Agent Widgets <span class='label'>New</span>: single-agent-widgets.md
+          - 'RH: Search Form 3 <span class=''label''>New</span>': search-form-3-widget.md
+          - 'RH: Properties Map <span class=''label''>New</span>': properties-map-widget.md
+          - 'RH: Language Switcher <span class=''label''>New</span>': language-switcher-widget.md
+          - Property Listing Widgets (Dark) <span class='label'>New</span>: listing-widgets-dark.md
+          - Single Property Widgets (Dark) <span class='label'>New</span>: single-property-widgets-dark.md
+          - General Widgets (Dark) <span class='label'>New</span>: general-widgets-dark.md
     - Maps:
           - Open Street Maps: open-street-maps.md
           - Google Maps:

@@ -64,6 +64,26 @@ Select the **Compare Properties** template from page attributes.
 
 #### **Compare Properties Page Settings**
 
+##### Compare Page Layout
+
+!!! info "Important"
+    Compare Page Layout is introduced in RealHomes {== **v5.1.0** ==} and is available in the **Ultra** design.
+
+Choose how the Compare Properties page looks. (Default: Layout 1)
+
+- **Layout 1**: The standard comparison table.
+- **Layout 2**: A dark page head and a comparison table that marks the **best value in each row**, for example the lowest price or the largest property size. It suits the Dark demos.
+
+![Compare Page Layout setting](images/other-features/compare-page-layout-setting.png)
+
+This is how **Layout 2** looks:
+
+![Compare page Layout 2 head](images/other-features/compare-layout-2-head.jpg)
+
+The rows are grouped into sections you can fold. A **BEST** badge marks the best value in each row, and **Highlight differences** / **Hide identical rows** help visitors see what is different.
+
+![Compare page Layout 2 table](images/other-features/compare-layout-2-table.jpg)
+
 1. **Compare Table Head Type**  
    - Choose the style for the table headers on the comparison page:  
      - **Normal**: Standard static table headers.  

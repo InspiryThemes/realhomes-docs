@@ -16,10 +16,19 @@ Customize the layout, behavior, and display options for **Properties Listing**, 
 
 ---
 
-### **Elementor Template for Archive & Taxonomy Pages**  
-You can select a **custom template** created with Elementor Page Builder for the Archive and Taxonomy pages.  
-> ⚠️ **Available only in Ultra Design**  
-This setting allows a highly flexible layout using Elementor Pro. If Elementor Pro is not used or no template is selected, default theme layouts will apply.
+### **Elementor Template for Archive & Taxonomy Pages**
+You can select a **custom template** created with Elementor for the property archive and taxonomy pages (for example the pages of a property type, status or city). If no template is selected, the default theme layout is used.
+
+!!! info "Important"
+    From RealHomes {== **v5.1.0** ==} this option is available in the **Modern** design too. Earlier versions offer it in the **Ultra** design only.
+
+!!! success "RealHomes Settings"
+    <span class="nav-step">Dashboard</span> ➤ <span class="nav-step">RealHomes</span> ➤ <span class="nav-step">Settings</span> ➤ <span class="nav-step">Property Settings</span> ➤ <span class="nav-step">Templates & Archives</span> ➤ <span class="nav-step">Property Archive & Taxonomy Elementor Template</span>
+
+![Property Archive & Taxonomy Elementor Template setting](images/create-pages/archive-taxonomy-elementor-template.png)
+
+!!! note "Using Elementor Pro?"
+    If you design the archive and taxonomy pages with the Elementor Pro **Theme Builder**, that design is used instead of this option.
 
 ---
 
