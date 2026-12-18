@@ -1,6 +1,9 @@
-# Setup Webhooks
+# Form Webhook
 
-RealHomes includes **Webhooks** support, allowing you to send lead and property data to external services like **Zapier**, **Zoho CRM**, or other third-party applications automatically.
+The **Form Webhook** sends contact, agent and agency form entries to one URL, for services like **Zapier**, **Zoho CRM** or other third-party applications.
+
+!!! tip "Need more than form entries?"
+    From **Easy Real Estate v3.2.0**, [Event Webhooks](event-webhooks.md) also send listing changes (published, updated, price changed, deleted) and CRM activity, to as many apps as you like, with signatures and automatic retries. The Form Webhook keeps working as before.
 
 ### **Webhooks Setup Guide**
 
@@ -17,7 +20,7 @@ To configure webhooks, navigate to the path below based on your RealHomes versio
 === "v4.5.1 and Later"
 
     !!! success "RealHomes Settings"
-        <span class="nav-step">Dashboard</span> ➤ <span class="nav-step">RealHomes</span> ➤ <span class="nav-step">Settings</span> ➤ <span class="nav-step">Miscellaneous</span> ➤ <span class="nav-step">Webhooks (tab)</span>
+        <span class="nav-step">Dashboard</span> ➤ <span class="nav-step">RealHomes</span> ➤ <span class="nav-step">Settings</span> ➤ <span class="nav-step">Miscellaneous</span> ➤ <span class="nav-step">Web Hooks</span> ➤ <span class="nav-step">Form Webhook</span>
 
     ![RealHomes Documentation](images/ere-tabs/webhooks-settings.png)
 

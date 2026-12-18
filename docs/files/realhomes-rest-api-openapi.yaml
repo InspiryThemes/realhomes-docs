@@ -1,0 +1,561 @@
+openapi: 3.1.0
+info:
+  title: RealHomes REST API
+  version: "1.0"
+  description: |
+    CRM data (leads, inquiries, deals, tasks, notes) is served by RealHomes CRM under
+    /wp-json/realhomes-crm/v1, described in that plugin's includes/openapi.yaml.
+
+    Listings, agents, agencies, taxonomy terms and signed event webhooks for sites running
+    RealHomes with Easy Real Estate 3.2.0 or later. Turn it on or off in
+    Easy Real Estate > Settings > Web Hooks > RealHomes REST API.
+
+    Authentication: WordPress Application Passwords (Users > Profile > Application Passwords),
+    sent as HTTP Basic auth. Reading published listings needs no authentication.
+
+    Permissions follow the site's roles: administrators and editors manage every listing, other
+    users manage their own (agency users also manage their agents' listings). Users who cannot
+    publish get "pending", and membership limits apply as on the front-end submit form.
+servers:
+  - url: https://example.com/wp-json/ere/v1
+security:
+  - applicationPassword: []
+  - {}
+tags:
+  - name: Properties
+  - name: Profiles
+  - name: Terms
+  - name: Webhooks
+
+paths:
+  /properties:
+    get:
+      tags: [Properties]
+      summary: List properties
+      security: [{}, { applicationPassword: [] }]
+      parameters:
+        - { $ref: "#/components/parameters/page" }
+        - { $ref: "#/components/parameters/per_page" }
+        - { $ref: "#/components/parameters/search" }
+        - { $ref: "#/components/parameters/order" }
+        - name: orderby
+          in: query
+          schema: { type: string, enum: [date, modified, title, price], default: date }
+        - name: status
+          in: query
+          description: Anything other than publish needs authentication; non-editors only see their own.
+          schema: { type: array, items: { type: string, enum: [publish, pending, draft, private, future] } }
+        - { name: types, in: query, description: Comma-separated term IDs or slugs, schema: { type: string } }
+        - { name: statuses, in: query, description: Comma-separated term IDs or slugs, schema: { type: string } }
+        - { name: cities, in: query, description: Comma-separated term IDs or slugs, schema: { type: string } }
+        - { name: features, in: query, description: Comma-separated term IDs or slugs, schema: { type: string } }
+        - { name: min_price, in: query, schema: { type: number } }
+        - { name: max_price, in: query, schema: { type: number } }
+        - { name: min_bedrooms, in: query, schema: { type: number } }
+        - { name: min_bathrooms, in: query, schema: { type: number } }
+        - { name: min_size, in: query, schema: { type: number } }
+        - { name: max_size, in: query, schema: { type: number } }
+        - { name: featured, in: query, schema: { type: boolean } }
+        - { name: agent, in: query, schema: { type: integer } }
+        - { name: agency, in: query, schema: { type: integer } }
+        - { name: author, in: query, schema: { type: integer } }
+        - { name: parent, in: query, description: Sub-properties of this property, schema: { type: integer } }
+        - name: modified_after
+          in: query
+          description: Only listings changed after this time (GMT), for syncing.
+          schema: { type: string, format: date-time }
+      responses:
+        "200":
+          description: Properties. Totals are in X-WP-Total and X-WP-TotalPages.
+          headers:
+            X-WP-Total: { schema: { type: integer } }
+            X-WP-TotalPages: { schema: { type: integer } }
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Property" } }
+        "401": { $ref: "#/components/responses/Error" }
+    post:
+      tags: [Properties]
+      summary: Add a property
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PropertyInput" }
+            example:
+              title: Villa Lumiere
+              status: publish
+              price: 450000
+              bedrooms: 4
+              bathrooms: 3.5
+              size: 3200
+              size_postfix: Sq Ft
+              address: 1 Ocean Drive, Miami
+              location: { lat: 25.76, lng: -80.19 }
+              types: [Villa]
+              statuses: [for-sale]
+              cities: [Miami]
+              features: [Pool, Garden]
+              agents: [72]
+              images: [640, "https://example.com/photos/villa-1.jpg"]
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Property" }
+        "400": { $ref: "#/components/responses/Error" }
+        "401": { $ref: "#/components/responses/Error" }
+
+  /properties/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: integer } }
+    get:
+      tags: [Properties]
+      summary: Get a property
+      security: [{}, { applicationPassword: [] }]
+      responses:
+        "200":
+          description: The property
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Property" }
+        "404": { $ref: "#/components/responses/Error" }
+    patch:
+      tags: [Properties]
+      summary: Update a property
+      description: Only the fields sent are changed. Send null or "" to clear a field.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/PropertyInput" }
+      responses:
+        "200":
+          description: The updated property
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Property" }
+        "400": { $ref: "#/components/responses/Error" }
+        "403": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+    delete:
+      tags: [Properties]
+      summary: Trash or delete a property
+      parameters:
+        - { name: force, in: query, description: Delete for good instead of moving to the trash, schema: { type: boolean, default: false } }
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  deleted: { type: boolean }
+                  trashed: { type: boolean }
+                  previous: { $ref: "#/components/schemas/Property" }
+        "410": { $ref: "#/components/responses/Error" }
+
+  /agents:
+    get:
+      tags: [Profiles]
+      summary: List agents
+      security: [{}]
+      parameters:
+        - { $ref: "#/components/parameters/page" }
+        - { $ref: "#/components/parameters/per_page" }
+        - { $ref: "#/components/parameters/search" }
+        - { $ref: "#/components/parameters/order" }
+        - { name: orderby, in: query, schema: { type: string, enum: [date, title] } }
+        - { name: agency, in: query, schema: { type: integer } }
+      responses:
+        "200":
+          description: Agents
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Profile" } }
+  /agents/{id}:
+    get:
+      tags: [Profiles]
+      summary: Get an agent
+      security: [{}]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        "200":
+          description: The agent
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Profile" }
+  /agencies:
+    get:
+      tags: [Profiles]
+      summary: List agencies
+      security: [{}]
+      parameters:
+        - { $ref: "#/components/parameters/page" }
+        - { $ref: "#/components/parameters/per_page" }
+        - { $ref: "#/components/parameters/search" }
+      responses:
+        "200":
+          description: Agencies
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Profile" } }
+  /agencies/{id}:
+    get:
+      tags: [Profiles]
+      summary: Get an agency
+      security: [{}]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        "200":
+          description: The agency
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Profile" }
+
+  /terms/{taxonomy}:
+    get:
+      tags: [Terms]
+      summary: List terms of a property, agent or agency taxonomy
+      security: [{}]
+      parameters:
+        - name: taxonomy
+          in: path
+          required: true
+          schema: { type: string, enum: [types, statuses, cities, features, agent-locations, agency-locations] }
+        - { name: hide_empty, in: query, schema: { type: boolean, default: false } }
+        - { name: parent, in: query, schema: { type: integer } }
+        - { $ref: "#/components/parameters/search" }
+      responses:
+        "200":
+          description: Terms
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id: { type: integer }
+                    name: { type: string }
+                    slug: { type: string }
+                    parent: { type: integer }
+                    count: { type: integer }
+
+  /webhooks:
+    get:
+      tags: [Webhooks]
+      summary: List webhooks (administrators)
+      responses:
+        "200":
+          description: Webhooks
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Webhook" } }
+    post:
+      tags: [Webhooks]
+      summary: Add a webhook (administrators)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/WebhookInput" }
+            example: { name: Zapier leads, url: "https://hooks.zapier.com/hooks/catch/123/abc/", events: [form.submitted, property.price_changed] }
+      responses:
+        "201":
+          description: Created. The response holds the signing secret.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Webhook" }
+  /webhooks/events:
+    get:
+      tags: [Webhooks]
+      summary: Events a webhook can listen to
+      responses:
+        "200":
+          description: Event name => label
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: { type: string } }
+  /webhooks/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, pattern: "^wh_[a-z0-9]+$" } }
+    get:
+      tags: [Webhooks]
+      summary: Get a webhook
+      responses:
+        "200": { description: The webhook, content: { application/json: { schema: { $ref: "#/components/schemas/Webhook" } } } }
+    patch:
+      tags: [Webhooks]
+      summary: Update a webhook
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/WebhookInput" }
+      responses:
+        "200": { description: The webhook, content: { application/json: { schema: { $ref: "#/components/schemas/Webhook" } } } }
+    delete:
+      tags: [Webhooks]
+      summary: Delete a webhook
+      responses:
+        "200": { description: Deleted }
+  /webhooks/{id}/test:
+    post:
+      tags: [Webhooks]
+      summary: Send a ping event now and return the result
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200": { description: Delivery result, content: { application/json: { schema: { $ref: "#/components/schemas/Delivery" } } } }
+  /webhooks/{id}/deliveries:
+    get:
+      tags: [Webhooks]
+      summary: The last 50 deliveries, newest first
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string } }
+      responses:
+        "200":
+          description: Deliveries
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: "#/components/schemas/Delivery" } }
+
+webhooks:
+  event:
+    post:
+      summary: Event delivery
+      description: |
+        Sent as a JSON POST, from WP-Cron, shortly after the event. Property published, updated,
+        unpublished and submitted events wait about 10 seconds (filter ere_property_event_delay),
+        so a save that spans several requests sends one event with the saved data. Failed
+        deliveries (no 2xx within 10 seconds) are retried after 1 min, 5 min, 30 min, 2 h and 6 h.
+
+        Verify each request: compute HMAC-SHA256 of "{X-RealHomes-Timestamp}.{raw body}" with the
+        webhook secret and compare it with X-RealHomes-Signature (after "sha256="). Reject old
+        timestamps, and use the payload's id to ignore repeated deliveries.
+      parameters:
+        - { name: X-RealHomes-Event, in: header, schema: { type: string } }
+        - { name: X-RealHomes-Delivery, in: header, schema: { type: string, format: uuid } }
+        - { name: X-RealHomes-Timestamp, in: header, schema: { type: integer } }
+        - { name: X-RealHomes-Signature, in: header, schema: { type: string, example: "sha256=5d41402abc4b2a76b9719d911017c592..." } }
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Event" }
+      responses:
+        "200": { description: Any 2xx marks the delivery as done. }
+
+components:
+  securitySchemes:
+    applicationPassword:
+      type: http
+      scheme: basic
+      description: WordPress username and an Application Password.
+  parameters:
+    page: { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
+    per_page: { name: per_page, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 10 } }
+    search: { name: search, in: query, schema: { type: string } }
+    order: { name: order, in: query, schema: { type: string, enum: [asc, desc], default: desc } }
+  responses:
+    Error:
+      description: Error
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              code: { type: string }
+              message: { type: string }
+              data: { type: object, properties: { status: { type: integer } } }
+  schemas:
+    Term:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        slug: { type: string }
+    Image:
+      type: object
+      properties:
+        id: { type: integer }
+        url: { type: string, format: uri }
+        thumb: { type: string, format: uri }
+        alt: { type: string }
+    Media:
+      description: An attachment ID, or a public URL that is downloaded into the media library once (the same URL is reused afterwards).
+      oneOf:
+        - { type: integer }
+        - { type: string, format: uri }
+        - { type: object, properties: { url: { type: string, format: uri } } }
+    FloorPlan:
+      type: object
+      properties:
+        name: { type: string }
+        description: { type: string }
+        price: { type: string }
+        price_postfix: { type: string }
+        size: { type: string }
+        size_postfix: { type: string }
+        bedrooms: { type: string }
+        bathrooms: { type: string }
+        image: { type: string, format: uri }
+    Video:
+      type: object
+      properties:
+        title: { type: string }
+        url: { type: string, format: uri }
+        image: { type: [integer, "null"], description: Attachment ID of the poster }
+    PropertyFields:
+      type: object
+      properties:
+        title: { type: string }
+        content: { type: string, description: HTML }
+        excerpt: { type: string }
+        status: { type: string, enum: [publish, pending, draft, private] }
+        parent_id: { type: integer, description: Parent property for sub-properties, 0 for none }
+        price: { type: [number, string, "null"] }
+        old_price: { type: [number, string, "null"] }
+        price_prefix: { type: [string, "null"] }
+        price_postfix: { type: [string, "null"] }
+        size: { type: [number, string, "null"] }
+        size_postfix: { type: [string, "null"] }
+        lot_size: { type: [number, string, "null"] }
+        lot_size_postfix: { type: [string, "null"] }
+        bedrooms: { type: [number, string, "null"] }
+        bathrooms: { type: [number, string, "null"] }
+        garages: { type: [number, string, "null"] }
+        year_built: { type: [integer, "null"] }
+        reference: { type: [string, "null"], description: Property ID shown on the site. Overwritten when automatic property IDs are on. }
+        address: { type: [string, "null"] }
+        location:
+          type: [object, "null"]
+          properties:
+            lat: { type: number }
+            lng: { type: number }
+            zoom: { type: [integer, "null"] }
+        hide_map: { type: boolean }
+        featured: { type: boolean }
+        energy_class: { type: [string, "null"] }
+        energy_performance: { type: [string, "null"] }
+        epc_current: { type: [string, "null"] }
+        epc_potential: { type: [string, "null"] }
+        label: { type: [string, "null"] }
+        label_color: { type: [string, "null"] }
+        tax: { type: [string, "null"] }
+        additional_fee: { type: [string, "null"] }
+        agent_display: { type: string, enum: ["", agent_info, my_profile_info, none] }
+        agents: { type: array, items: { type: integer } }
+        agency_id: { type: [integer, "null"] }
+        virtual_tour: { type: string, description: Embed code (iframe) }
+        additional_details:
+          type: array
+          items: { type: object, properties: { title: { type: string }, value: { type: string } } }
+        floor_plans: { type: array, items: { $ref: "#/components/schemas/FloorPlan" } }
+        videos: { type: array, items: { $ref: "#/components/schemas/Video" } }
+        custom_fields:
+          type: object
+          description: Fields from Easy Real Estate > Additional Fields, keyed by field key. Multi-select fields take arrays.
+        private_note: { type: string, description: Only returned to users who can manage the property. }
+    PropertyInput:
+      allOf:
+        - { $ref: "#/components/schemas/PropertyFields" }
+        - type: object
+          properties:
+            types: { type: array, items: { type: [integer, string] }, description: Term IDs, slugs or names. New names are added when the user may add terms. }
+            statuses: { type: array, items: { type: [integer, string] } }
+            cities: { type: array, items: { type: [integer, string] } }
+            features: { type: array, items: { type: [integer, string] } }
+            featured_image: { $ref: "#/components/schemas/Media" }
+            images: { type: array, items: { $ref: "#/components/schemas/Media" }, description: Gallery. The first image becomes the featured image when there is none. }
+            attachments: { type: array, items: { $ref: "#/components/schemas/Media" } }
+    Property:
+      allOf:
+        - { $ref: "#/components/schemas/PropertyFields" }
+        - type: object
+          properties:
+            id: { type: integer }
+            slug: { type: string }
+            link: { type: string, format: uri }
+            date: { type: string, format: date-time }
+            modified: { type: string, format: date-time }
+            author: { type: integer }
+            types: { type: array, items: { $ref: "#/components/schemas/Term" } }
+            statuses: { type: array, items: { $ref: "#/components/schemas/Term" } }
+            cities: { type: array, items: { $ref: "#/components/schemas/Term" } }
+            features: { type: array, items: { $ref: "#/components/schemas/Term" } }
+            featured_image: { oneOf: [{ $ref: "#/components/schemas/Image" }, { type: "null" }] }
+            images: { type: array, items: { $ref: "#/components/schemas/Image" } }
+            attachments:
+              type: array
+              items: { type: object, properties: { id: { type: integer }, url: { type: string }, title: { type: string } } }
+    Profile:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        slug: { type: string }
+        link: { type: string, format: uri }
+        content: { type: string }
+        image: { type: [string, "null"] }
+        email: { type: string }
+        mobile: { type: string }
+        office_phone: { type: string }
+        whatsapp: { type: string }
+        fax: { type: string }
+        license: { type: string }
+        address: { type: string }
+        website: { type: string }
+        social: { type: object, properties: { facebook: { type: string }, x: { type: string }, linkedin: { type: string } } }
+        locations: { type: array, items: { $ref: "#/components/schemas/Term" } }
+        agency_id: { type: [integer, "null"], description: Agents only }
+    WebhookInput:
+      type: object
+      properties:
+        name: { type: string }
+        url: { type: string, format: uri }
+        events:
+          type: array
+          description: CRM events are listed only while RealHomes CRM 1.1.0 or later is active.
+          items: { type: string, enum: ["*", property.published, property.updated, property.unpublished, property.price_changed, property.submitted, property.deleted, form.submitted, lead.created, lead.updated, inquiry.created, inquiry.updated, deal.created, deal.updated, deal.stage_changed, task.created, task.updated] }
+        active: { type: boolean }
+        rotate_secret: { type: boolean }
+    Webhook:
+      allOf:
+        - { $ref: "#/components/schemas/WebhookInput" }
+        - type: object
+          properties:
+            id: { type: string }
+            secret: { type: string }
+            created_at: { type: string, format: date-time }
+    Delivery:
+      type: object
+      properties:
+        delivery_id: { type: string }
+        event: { type: string }
+        attempt: { type: integer }
+        code: { type: integer, description: HTTP status, 0 when the request failed }
+        ok: { type: boolean }
+        error: { type: string }
+        duration_ms: { type: integer }
+        retry_in: { type: integer, description: Seconds until the next attempt }
+        time: { type: string, format: date-time }
+    Event:
+      type: object
+      properties:
+        event: { type: string, example: property.price_changed }
+        id: { type: string, format: uuid }
+        created_at: { type: string, format: date-time }
+        site: { type: string, format: uri }
+        data:
+          type: object
+          description: |
+            property.* events carry "property" (id, title, status, link, api, author, reference, price,
+            bedrooms, bathrooms, address, lat, lng, types, statuses, cities, agents).
+            property.price_changed adds old_price, new_price and direction (up/down).
+            form.submitted carries form, fields and property (or null).
+            lead.*, deal.* and task.* carry the CRM row under its type. inquiry.* adds the lead and the property.
+            deal.stage_changed carries deal, previous_stage, stage and lead.

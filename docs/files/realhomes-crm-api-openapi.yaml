@@ -1,0 +1,328 @@
+openapi: 3.1.0
+info:
+  title: RealHomes CRM REST API
+  version: "1.0"
+  description: |
+    Leads, inquiries, deals, tasks and notes of RealHomes CRM 1.1.0 or later. It follows the
+    "RealHomes REST API" switch in Easy Real Estate > Settings > Web Hooks.
+
+    Authentication: WordPress Application Passwords, sent as HTTP Basic auth. Only users who can
+    manage the CRM (administrators, or whoever the realhomes_crm_current_user_can_manage filter allows)
+    can use it.
+
+    Lists return X-WP-Total and X-WP-TotalPages headers. PATCH changes only the fields sent.
+    Status, type, stage and priority values come from the CRM settings; when left out on create,
+    the first value of that list is used.
+
+    Creating and updating leads, inquiries, deals and tasks (here, in the CRM screens or from site
+    forms) sends the lead.*, inquiry.*, deal.* and task.* events to Easy Real Estate's event webhooks.
+servers:
+  - url: https://example.com/wp-json/realhomes-crm/v1
+security:
+  - applicationPassword: []
+
+paths:
+  /leads:
+    get:
+      summary: List leads
+      parameters:
+        - { $ref: "#/components/parameters/page" }
+        - { $ref: "#/components/parameters/per_page" }
+        - { $ref: "#/components/parameters/search" }
+        - { $ref: "#/components/parameters/order" }
+        - { $ref: "#/components/parameters/after" }
+        - { name: status, in: query, schema: { type: string } }
+        - { name: type, in: query, schema: { type: string } }
+        - { name: source, in: query, schema: { type: string } }
+        - { name: email, in: query, schema: { type: string } }
+      responses:
+        "200": { description: Leads, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Lead" } } } } }
+    post:
+      summary: Add a lead
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/LeadInput" }
+            example: { email: jane@example.com, display_name: Jane Doe, mobile: "+1 305 555 0100", source: Facebook ad }
+      responses:
+        "201": { description: Created, content: { application/json: { schema: { $ref: "#/components/schemas/Lead" } } } }
+        "400": { $ref: "#/components/responses/Error" }
+  /leads/{id}:
+    parameters: [{ $ref: "#/components/parameters/id" }]
+    get:
+      summary: Get a lead
+      responses: { "200": { description: The lead, content: { application/json: { schema: { $ref: "#/components/schemas/Lead" } } } } }
+    patch:
+      summary: Update a lead
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/LeadInput" } } } }
+      responses: { "200": { description: The lead, content: { application/json: { schema: { $ref: "#/components/schemas/Lead" } } } } }
+    delete:
+      summary: Delete a lead
+      responses: { "200": { $ref: "#/components/responses/Deleted" } }
+
+  /inquiries:
+    get:
+      summary: List inquiries
+      parameters:
+        - { $ref: "#/components/parameters/page" }
+        - { $ref: "#/components/parameters/per_page" }
+        - { $ref: "#/components/parameters/search" }
+        - { $ref: "#/components/parameters/order" }
+        - { $ref: "#/components/parameters/after" }
+        - { name: lead_id, in: query, schema: { type: integer } }
+        - { name: property_id, in: query, schema: { type: integer } }
+        - { name: status, in: query, schema: { type: string } }
+        - { name: type, in: query, schema: { type: string } }
+      responses:
+        "200": { description: Inquiries, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Inquiry" } } } } }
+    post:
+      summary: Add an inquiry
+      description: The property's price, beds, baths, area, address and terms are stored in query.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/InquiryInput" }
+            example: { lead_id: 12, property_id: 93, message: "Is it still available?", type: Tour }
+      responses:
+        "201": { description: Created, content: { application/json: { schema: { $ref: "#/components/schemas/Inquiry" } } } }
+        "400": { $ref: "#/components/responses/Error" }
+  /inquiries/{id}:
+    parameters: [{ $ref: "#/components/parameters/id" }]
+    get:
+      summary: Get an inquiry
+      responses: { "200": { description: The inquiry, content: { application/json: { schema: { $ref: "#/components/schemas/Inquiry" } } } } }
+    patch:
+      summary: Update an inquiry
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/InquiryInput" } } } }
+      responses: { "200": { description: The inquiry, content: { application/json: { schema: { $ref: "#/components/schemas/Inquiry" } } } } }
+    delete:
+      summary: Delete an inquiry
+      responses: { "200": { $ref: "#/components/responses/Deleted" } }
+
+  /deals:
+    get:
+      summary: List deals
+      parameters:
+        - { $ref: "#/components/parameters/page" }
+        - { $ref: "#/components/parameters/per_page" }
+        - { $ref: "#/components/parameters/search" }
+        - { $ref: "#/components/parameters/order" }
+        - { $ref: "#/components/parameters/after" }
+        - { name: lead_id, in: query, schema: { type: integer } }
+        - { name: agent_id, in: query, schema: { type: integer } }
+        - { name: deal_stage, in: query, schema: { type: string } }
+      responses:
+        "200": { description: Deals, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Deal" } } } } }
+    post:
+      summary: Add a deal
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/DealInput" }
+            example: { title: Villa Lumiere offer, lead_id: 12, estimated_value: "3950000", deal_stage: In Progress }
+      responses:
+        "201": { description: Created, content: { application/json: { schema: { $ref: "#/components/schemas/Deal" } } } }
+  /deals/{id}:
+    parameters: [{ $ref: "#/components/parameters/id" }]
+    get:
+      summary: Get a deal
+      responses: { "200": { description: The deal, content: { application/json: { schema: { $ref: "#/components/schemas/Deal" } } } } }
+    patch:
+      summary: Update a deal
+      description: Changing deal_stage also sends deal.stage_changed.
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/DealInput" } } } }
+      responses: { "200": { description: The deal, content: { application/json: { schema: { $ref: "#/components/schemas/Deal" } } } } }
+    delete:
+      summary: Delete a deal
+      responses: { "200": { $ref: "#/components/responses/Deleted" } }
+
+  /tasks:
+    get:
+      summary: List tasks
+      parameters:
+        - { $ref: "#/components/parameters/page" }
+        - { $ref: "#/components/parameters/per_page" }
+        - { $ref: "#/components/parameters/search" }
+        - { $ref: "#/components/parameters/order" }
+        - { $ref: "#/components/parameters/after" }
+        - { name: status, in: query, schema: { type: string } }
+        - { name: priority, in: query, schema: { type: string } }
+        - { name: type, in: query, schema: { type: string } }
+      responses:
+        "200": { description: Tasks, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Task" } } } } }
+    post:
+      summary: Add a task
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/TaskInput" }
+            example: { title: Call Jane about the viewing, due_date: "2026-12-24", priority: High }
+      responses:
+        "201": { description: Created, content: { application/json: { schema: { $ref: "#/components/schemas/Task" } } } }
+  /tasks/{id}:
+    parameters: [{ $ref: "#/components/parameters/id" }]
+    get:
+      summary: Get a task
+      responses: { "200": { description: The task, content: { application/json: { schema: { $ref: "#/components/schemas/Task" } } } } }
+    patch:
+      summary: Update a task
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/TaskInput" } } } }
+      responses: { "200": { description: The task, content: { application/json: { schema: { $ref: "#/components/schemas/Task" } } } } }
+    delete:
+      summary: Delete a task
+      responses: { "200": { $ref: "#/components/responses/Deleted" } }
+
+  /notes:
+    get:
+      summary: List notes
+      parameters:
+        - { $ref: "#/components/parameters/page" }
+        - { $ref: "#/components/parameters/per_page" }
+        - { name: type, in: query, schema: { type: string, enum: [lead, inquiry, deal, task] } }
+        - { name: related_item_id, in: query, schema: { type: integer } }
+      responses:
+        "200": { description: Notes, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Note" } } } } }
+    post:
+      summary: Add a note to a lead, inquiry, deal or task
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [type, related_item_id, note]
+              properties:
+                type: { type: string, enum: [lead, inquiry, deal, task] }
+                related_item_id: { type: integer }
+                note: { type: string }
+      responses:
+        "201": { description: Created, content: { application/json: { schema: { $ref: "#/components/schemas/Note" } } } }
+  /notes/{id}:
+    parameters: [{ $ref: "#/components/parameters/id" }]
+    get:
+      summary: Get a note
+      responses: { "200": { description: The note, content: { application/json: { schema: { $ref: "#/components/schemas/Note" } } } } }
+    delete:
+      summary: Delete a note
+      responses: { "200": { $ref: "#/components/responses/Deleted" } }
+
+components:
+  securitySchemes:
+    applicationPassword: { type: http, scheme: basic }
+  parameters:
+    id: { name: id, in: path, required: true, schema: { type: integer } }
+    page: { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
+    per_page: { name: per_page, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 20 } }
+    search: { name: search, in: query, schema: { type: string } }
+    order: { name: order, in: query, schema: { type: string, enum: [asc, desc], default: desc } }
+    after: { name: after, in: query, description: Only items created after this time, schema: { type: string, format: date-time } }
+  responses:
+    Error:
+      description: Error
+      content:
+        application/json:
+          schema:
+            type: object
+            properties: { code: { type: string }, message: { type: string }, data: { type: object } }
+    Deleted:
+      description: Deleted
+      content:
+        application/json:
+          schema: { type: object, properties: { deleted: { type: boolean }, previous: { type: object } } }
+  schemas:
+    Stamps:
+      type: object
+      properties:
+        id: { type: integer }
+        created_at: { type: string, description: "Site time, Y-m-d H:i:s" }
+        updated_at: { type: string }
+    LeadInput:
+      type: object
+      properties:
+        email: { type: string, format: email, description: Required on create }
+        display_name: { type: string, description: Built from first and last name, or the email, when left out }
+        name_prefix: { type: string }
+        first_name: { type: string }
+        last_name: { type: string }
+        mobile: { type: string }
+        home_phone: { type: string }
+        work_phone: { type: string }
+        address: { type: string }
+        city: { type: string }
+        state: { type: string }
+        country: { type: string }
+        zipcode: { type: string }
+        type: { type: string }
+        status: { type: string }
+        source: { type: string, description: Defaults to "REST API" }
+        source_url: { type: string, format: uri }
+        x_url: { type: string, format: uri }
+        facebook_url: { type: string, format: uri }
+        linkedin_url: { type: string, format: uri }
+        private_note: { type: string }
+        message: { type: string }
+    Lead:
+      allOf:
+        - { $ref: "#/components/schemas/Stamps" }
+        - { $ref: "#/components/schemas/LeadInput" }
+        - { type: object, properties: { lead_author_id: { type: integer } } }
+    InquiryInput:
+      type: object
+      properties:
+        lead_id: { type: integer, description: Required on create }
+        property_id: { type: integer }
+        inquired_user_id: { type: integer }
+        inquired_user_type: { type: string }
+        message: { type: string }
+        private_note: { type: string }
+        status: { type: string }
+        type: { type: string }
+    Inquiry:
+      allOf:
+        - { $ref: "#/components/schemas/Stamps" }
+        - { $ref: "#/components/schemas/InquiryInput" }
+        - { type: object, properties: { query: { type: object, description: Property search details stored with the inquiry } } }
+    DealInput:
+      type: object
+      properties:
+        title: { type: string, description: Required on create }
+        description: { type: string }
+        lead_id: { type: integer }
+        agent_id: { type: integer }
+        deal_stage: { type: string }
+        probability: { type: string }
+        estimated_value: { type: string }
+        last_step: { type: string }
+        last_step_date: { type: string, format: date }
+        next_step: { type: string }
+        next_step_date: { type: string, format: date }
+    Deal:
+      allOf:
+        - { $ref: "#/components/schemas/Stamps" }
+        - { $ref: "#/components/schemas/DealInput" }
+    TaskInput:
+      type: object
+      properties:
+        title: { type: string, description: Required on create }
+        description: { type: string }
+        due_date: { type: string, format: date }
+        priority: { type: string }
+        status: { type: string }
+        type: { type: string }
+    Task:
+      allOf:
+        - { $ref: "#/components/schemas/Stamps" }
+        - { $ref: "#/components/schemas/TaskInput" }
+    Note:
+      type: object
+      properties:
+        id: { type: integer }
+        user_id: { type: integer }
+        type: { type: string, enum: [lead, inquiry, deal, task] }
+        related_item_id: { type: integer }
+        note: { type: string }
+        created_at: { type: string }
