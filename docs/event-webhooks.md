@@ -18,7 +18,7 @@ An **Event Webhook** tells another app the moment something happens on your site
 
 1. In the app you want to connect, create a webhook trigger and copy its URL. For example, in Make choose **Webhooks ➤ Custom webhook**, in Zapier choose **Webhooks by Zapier ➤ Catch Hook**.
 2. In RealHomes, click **Add webhook**.
-3. **Name** (optional): a label for you, such as `Slack alerts`.
+3. **Name** (optional): a label for you, such as `Zapier leads`.
 4. **Delivery URL**: paste the URL from step 1. It must be a public `http` or `https` address.
 5. **Events**: tick the events this app needs, or **All events, including ones added later**.
 6. Keep **Active** ticked and click **Save webhook**.
@@ -199,15 +199,6 @@ A delivery succeeds when the app answers with any `2xx` status within 10 seconds
 - The `ping` from **Send test** is not retried.
 - A paused or deleted webhook receives nothing.
 - In rare cases an app may receive the same event twice. Use the event `id` to skip one it has already handled.
-
----
-
-## Ideas
-
-- **Slack or Teams alerts** for new listings, price drops and new leads: see [Slack Alerts with Make](slack-alerts-make.md).
-- **Google Sheets**: add a row for every form entry or new lead.
-- **Email or SMS** to an agent when a deal moves to **Won**.
-- **Portals and feeds**: update another system when a listing is published, changed or removed, together with the [REST API](rest-api.md).
 
 ---
 

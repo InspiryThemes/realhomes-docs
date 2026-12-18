@@ -170,7 +170,6 @@ nav:
           - REST API & Webhooks <span class='label'>New</span>:
                 - REST API: rest-api.md
                 - Event Webhooks: event-webhooks.md
-                - Slack Alerts with Make: slack-alerts-make.md
                 - CRM API: realhomes-crm-api.md
           - New Fields Builder: new-fields-builder.md
           - Custom Meta Icons: custom-meta-icons.md
