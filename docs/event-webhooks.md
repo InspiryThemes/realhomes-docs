@@ -20,9 +20,10 @@ An **Event Webhook** tells another app the moment something happens on your site
 2. In RealHomes, click **Add webhook**.
 3. **Name** (optional): a label for you, such as `Zapier leads`.
 4. **Delivery URL**: paste the URL from step 1. It must be a public `http` or `https` address.
-5. **Events**: tick the events this app needs, or **All events, including ones added later**.
-6. Keep **Active** ticked and click **Save webhook**.
-7. Click **Send test** on the new webhook. The app receives a `ping` event and RealHomes shows whether it arrived.
+5. **Format**: keep **RealHomes JSON** for Zapier, Make or your own code. Pick **Slack**, **Microsoft Teams**, **Discord** or **Google Chat** to post a readable message in that app instead (see [Chat Alerts](#chat-alerts)). A Slack, Teams, Discord or Google Chat URL selects its format for you.
+6. **Events**: tick the events this app needs, or **All events, including ones added later**.
+7. Keep **Active** ticked and click **Save webhook**.
+8. Click **Send test** on the new webhook. The app receives a `ping` event and RealHomes shows whether it arrived.
 
 Only administrators can see and manage webhooks.
 
@@ -30,10 +31,39 @@ Only administrators can see and manage webhooks.
 
 Each webhook in the list shows its URL, its events, whether it is active and the result of the last delivery.
 
-- **Edit**: change the name, URL or events, or untick **Active** to pause it without deleting it.
+- **Edit**: change the name, URL, format or events, or untick **Active** to pause it without deleting it.
 - **Send test**: send a `ping` event right away and see the result.
 - **Deliveries**: the last 50 deliveries, with the time, event, attempt, result and details.
 - **Delete**: stop sending and remove the webhook and its log.
+
+---
+
+## Chat Alerts
+
+Send events straight to a team chat, with no Zapier or Make in between. Each message has a short title, the key details and a button or link to the listing or the CRM.
+
+| Format | Where to get the Delivery URL |
+| --- | --- |
+| **Slack** | An Incoming Webhook for the channel (Slack app settings ➤ Incoming Webhooks). |
+| **Microsoft Teams** | A Teams Workflow made from the template "Post to a channel when a webhook request is received". |
+| **Discord** | Channel settings ➤ Integrations ➤ Webhooks ➤ New Webhook ➤ Copy Webhook URL. |
+| **Google Chat** | Space ➤ Apps & integrations ➤ Webhooks ➤ Add webhook. |
+
+Example message for a price change:
+
+```text
+📉 Price dropped: Cap de Nice Villa
+$5,850,000 ➜ $4,850,000
+Location: Nice
+Type: Villa, For Sale
+Rooms: 4 bed · 4 bath
+View listing
+```
+
+!!! tip
+    Add one webhook per channel. For example, send **form entries and CRM inquiries** to a sales channel, and **property events** to a listings channel.
+
+Text typed by visitors in forms can't ping people (`@everyone`, `@here`) or add hidden links in the message.
 
 ---
 
@@ -207,4 +237,5 @@ A delivery succeeds when the app answers with any `2xx` status within 10 seconds
 - Manage webhooks over the API at `/wp-json/ere/v1/webhooks` (administrators only). See the [REST API](rest-api.md) and its OpenAPI file.
 - Every event also fires the WordPress actions `ere_event` and `ere_event_{name}` (dots become underscores, for example `ere_event_property_price_changed`), so a plugin can react without a webhook.
 - RealHomes skips an event entirely when no webhook or `ere_event_{name}` listener wants it. A plugin that only listens to `ere_event` should return `true` from the `ere_event_wanted` filter.
+- Change the wording of chat messages with the `ere_webhook_message` filter. It receives the message parts (`title`, `text`, `facts`, `link`, `label`) and the event payload.
 - Change the property event delay with the `ere_property_event_delay` filter (seconds, `0` sends at the end of the request).

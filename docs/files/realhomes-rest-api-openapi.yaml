@@ -517,6 +517,11 @@ components:
       properties:
         name: { type: string }
         url: { type: string, format: uri }
+        format:
+          type: string
+          enum: [json, slack, teams, discord, google_chat]
+          default: json
+          description: json sends the event envelope. The chat formats send a readable message in that app's own request format, still signed with the same headers.
         events:
           type: array
           description: CRM events are listed only while RealHomes CRM 1.1.0 or later is active.
