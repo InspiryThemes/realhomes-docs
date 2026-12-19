@@ -41,6 +41,7 @@ curl -u "admin:abcd efgh ijkl mnop qrst uvwx" \
 | Deals | `/deals`, `/deals/{id}` |
 | Tasks | `/tasks`, `/tasks/{id}` |
 | Notes | `/notes`, `/notes/{id}` |
+| Automations | `/automations`, `/automations/{id}`, see [Automations](#automations) |
 
 Each one supports:
 
@@ -60,10 +61,10 @@ Each one supports:
 | `order` | All | `asc` or `desc` (default). |
 | `search` | All | Searches names, email, phone and message for leads, the message for inquiries, title and description for deals and tasks, and the text of notes. |
 | `after` | All | `after=2026-12-01T00:00:00Z`, only items added after that time. |
-| `status`, `type`, `source`, `email` | Leads | `status=New` |
+| `status`, `type`, `source`, `email`, `agent_id` | Leads | `agent_id=68` |
 | `lead_id`, `property_id`, `status`, `type` | Inquiries | `lead_id=12` |
 | `lead_id`, `agent_id`, `deal_stage` | Deals | `deal_stage=Won` |
-| `status`, `priority`, `type` | Tasks | `priority=High` |
+| `status`, `priority`, `type`, `lead_id`, `agent_id` | Tasks | `priority=High` |
 | `related_item_id`, `type` | Notes | `type=deal&related_item_id=4` |
 
 ---
@@ -72,7 +73,7 @@ Each one supports:
 
 **Required:** `email`.
 
-Fields: `name_prefix`, `display_name`, `first_name`, `last_name`, `email`, `mobile`, `home_phone`, `work_phone`, `address`, `city`, `state`, `country`, `zipcode`, `type`, `status`, `source`, `source_url`, `x_url`, `facebook_url`, `linkedin_url`, `message`, `private_note`.
+Fields: `name_prefix`, `display_name`, `first_name`, `last_name`, `email`, `mobile`, `home_phone`, `work_phone`, `address`, `city`, `state`, `country`, `zipcode`, `type`, `status`, `source`, `source_url`, `x_url`, `facebook_url`, `linkedin_url`, `message`, `private_note`, `agent_id` (the agent the lead is assigned to), `whatsapp_consent` (send `true` or `false`; returned as the date the lead agreed, or `null`).
 
 ```bash
 curl -u "admin:application password" \
@@ -127,7 +128,7 @@ curl -u "admin:application password" \
 
 **Required:** `title`.
 
-Fields: `title`, `description`, `due_date` (`YYYY-MM-DD`), `priority`, `status`, `type`. Empty `priority`, `status` and `type` get the first value from your CRM settings.
+Fields: `title`, `description`, `due_date` (`YYYY-MM-DD`), `priority`, `status`, `type`, `lead_id` and `agent_id` (the lead and agent the task is for). Empty `priority`, `status` and `type` get the first value from your CRM settings.
 
 ---
 
@@ -156,12 +157,57 @@ For example, `deal.stage_changed` can email the team or post in Slack when a dea
 
 ---
 
+## Automations
+
+Manage [CRM Automations](crm-automations.md) rules. These addresses need an administrator.
+
+| Request | What it does |
+| --- | --- |
+| `GET /automations` | List rules |
+| `POST /automations` | Add a rule |
+| `GET /automations/{id}` | Get one rule |
+| `PATCH /automations/{id}` | Change a rule (send only what you change, for example `{ "active": false }`) |
+| `DELETE /automations/{id}` | Delete a rule |
+| `GET /automations/recipes` | List the ready-made recipes |
+| `POST /automations/recipes/{recipe}` | Add the rules of a recipe: `speed_to_lead`, `follow_up`, `round_robin`, `deal_won` or `overdue_task` |
+| `GET /automations/runs` | The last runs, newest first. `rule={id}` shows one rule, `per_page` up to 100. |
+
+A rule has a `name`, `active`, a `trigger`, `options`, `conditions` and `actions`:
+
+```bash
+curl -u "admin:application password" \
+  -H "Content-Type: application/json" \
+  -X POST https://your-site.com/wp-json/realhomes-crm/v1/automations \
+  -d '{
+    "name": "Villa inquiries to Sophie",
+    "trigger": "inquiry.created",
+    "conditions": [ { "field": "property_type", "op": "is", "value": "Villa" } ],
+    "actions": [
+      { "type": "assign_agent", "mode": "agent", "agents": [ 68 ] },
+      { "type": "send_email", "to": "agent", "subject": "New villa inquiry: {property_title}", "message": "{lead_name} ({lead_email}) asked: {message}" }
+    ]
+  }'
+```
+
+| Part | Values |
+| --- | --- |
+| `trigger` | `inquiry.created`, `lead.created`, `inquiry.no_reply`, `lead.no_reply`, `deal.stage_changed`, `task.overdue`, `property.published`, `property.price_changed` |
+| `options` | `hours` (1 to 720) for `inquiry.no_reply` and `lead.no_reply`; `stage` for `deal.stage_changed` (empty for any stage) |
+| `conditions[].field` | `property_city`, `property_type`, `property_status`, `property_price`, `lead_source`, `lead_type`, `lead_status`, `inquiry_type`, `agent`, `deal_value`, `task_priority` |
+| `conditions[].op` | `is`, `is_not`, `contains`, `gte` (at least), `lte` (at most) |
+| `actions[].type` | `assign_agent` (`mode`: `property`, `round_robin` or `agent`; `agents`: agent IDs), `create_task` (`title`, `notes`, `priority`, `task_type`, `due_days`), `set_status` (`target`: `lead`, `inquiry` or `deal`; `value`), `add_note` (`target`, `text`), `send_email` (`to`: `agent`, `admin` or `custom`; `email`, `subject`, `message`), `chat_alert` (`webhook`: an Event Webhook ID; `message`) |
+
+Up to 10 conditions and 10 actions per rule. Unknown fields and actions are dropped.
+
+---
+
 ## Errors
 
 | Status | Code | Meaning |
 | --- | --- | --- |
 | `400` | `rest_crm_missing_field` | A required field is missing or empty. |
 | `400` | `rest_crm_invalid_email` | The email address is not valid. |
-| `400` | `rest_crm_invalid_lead`, `rest_crm_invalid_property`, `rest_crm_invalid_related_item` | The lead, property or item it points to doesn't exist. |
+| `400` | `rest_crm_invalid_lead`, `rest_crm_invalid_property`, `rest_crm_invalid_agent`, `rest_crm_invalid_related_item` | The lead, property, agent or item it points to doesn't exist. |
+| `400` | `rest_automation_invalid` | A rule has no trigger or no actions. |
 | `401` / `403` | `rest_forbidden` | Not signed in, or the user isn't an administrator. |
-| `404` | `rest_crm_not_found` | No item with this ID. |
+| `404` | `rest_crm_not_found`, `rest_automation_not_found` | No item or rule with this ID. |

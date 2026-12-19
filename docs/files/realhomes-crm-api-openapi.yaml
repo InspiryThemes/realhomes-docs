@@ -16,6 +16,8 @@ info:
 
     Creating and updating leads, inquiries, deals and tasks (here, in the CRM screens or from site
     forms) sends the lead.*, inquiry.*, deal.* and task.* events to Easy Real Estate's event webhooks.
+
+    /automations manages CRM Automations rules and needs the manage_options capability.
 servers:
   - url: https://example.com/wp-json/realhomes-crm/v1
 security:
@@ -151,6 +153,8 @@ paths:
         - { name: status, in: query, schema: { type: string } }
         - { name: priority, in: query, schema: { type: string } }
         - { name: type, in: query, schema: { type: string } }
+        - { name: lead_id, in: query, schema: { type: integer } }
+        - { name: agent_id, in: query, schema: { type: integer } }
       responses:
         "200": { description: Tasks, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/Task" } } } } }
     post:
@@ -210,6 +214,68 @@ paths:
       summary: Delete a note
       responses: { "200": { $ref: "#/components/responses/Deleted" } }
 
+  /automations:
+    get:
+      summary: List automation rules
+      responses:
+        "200": { description: Rules, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/AutomationRule" } } } } }
+    post:
+      summary: Add an automation rule
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AutomationRuleInput" }
+            example:
+              name: Villa inquiries to Sophie
+              trigger: inquiry.created
+              conditions: [{ field: property_type, op: is, value: Villa }]
+              actions:
+                - { type: assign_agent, mode: agent, agents: [68] }
+                - { type: send_email, to: agent, subject: "New villa inquiry: {property_title}", message: "{lead_name} asked: {message}" }
+      responses:
+        "201": { description: Created, content: { application/json: { schema: { $ref: "#/components/schemas/AutomationRule" } } } }
+        "400": { $ref: "#/components/responses/Error" }
+  /automations/{rule}:
+    parameters: [{ name: rule, in: path, required: true, schema: { type: string, pattern: "^ar_[a-z0-9]+$" } }]
+    get:
+      summary: Get a rule
+      responses:
+        "200": { description: The rule, content: { application/json: { schema: { $ref: "#/components/schemas/AutomationRule" } } } }
+        "404": { $ref: "#/components/responses/Error" }
+    patch:
+      summary: Update a rule
+      requestBody: { content: { application/json: { schema: { $ref: "#/components/schemas/AutomationRuleInput" }, example: { active: false } } } }
+      responses: { "200": { description: The rule, content: { application/json: { schema: { $ref: "#/components/schemas/AutomationRule" } } } } }
+    delete:
+      summary: Delete a rule
+      responses: { "200": { $ref: "#/components/responses/Deleted" } }
+  /automations/recipes:
+    get:
+      summary: List ready-made recipes
+      responses:
+        "200":
+          description: Recipes
+          content:
+            application/json:
+              schema:
+                type: array
+                items: { type: object, properties: { id: { type: string }, title: { type: string }, desc: { type: string }, icon: { type: string } } }
+  /automations/recipes/{recipe}:
+    parameters: [{ name: recipe, in: path, required: true, schema: { type: string, enum: [speed_to_lead, follow_up, round_robin, deal_won, overdue_task] } }]
+    post:
+      summary: Add the rules of a recipe
+      responses:
+        "201": { description: The rules added, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/AutomationRule" } } } } }
+  /automations/runs:
+    get:
+      summary: Recent rule runs, newest first
+      parameters:
+        - { name: rule, in: query, schema: { type: string } }
+        - { name: per_page, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 50 } }
+      responses:
+        "200": { description: Runs, content: { application/json: { schema: { type: array, items: { $ref: "#/components/schemas/AutomationRun" } } } } }
+
 components:
   securitySchemes:
     applicationPassword: { type: http, scheme: basic }
@@ -265,6 +331,8 @@ components:
         linkedin_url: { type: string, format: uri }
         private_note: { type: string }
         message: { type: string }
+        agent_id: { type: integer, description: The agent post the lead is assigned to }
+        whatsapp_consent: { type: boolean, description: 'Whether the lead agreed to WhatsApp messages. Returned as the date they agreed, or null' }
     Lead:
       allOf:
         - { $ref: "#/components/schemas/Stamps" }
@@ -313,6 +381,8 @@ components:
         priority: { type: string }
         status: { type: string }
         type: { type: string }
+        lead_id: { type: integer }
+        agent_id: { type: integer, description: The agent post the task is for }
     Task:
       allOf:
         - { $ref: "#/components/schemas/Stamps" }
@@ -326,3 +396,72 @@ components:
         related_item_id: { type: integer }
         note: { type: string }
         created_at: { type: string }
+    AutomationRuleInput:
+      type: object
+      properties:
+        name: { type: string, description: Defaults to the trigger label }
+        active: { type: boolean, default: true }
+        trigger:
+          type: string
+          description: Required on create
+          enum: [inquiry.created, lead.created, inquiry.no_reply, lead.no_reply, deal.stage_changed, task.overdue, property.published, property.price_changed]
+        options:
+          type: object
+          properties:
+            hours: { type: integer, minimum: 1, maximum: 720, default: 24, description: For inquiry.no_reply and lead.no_reply }
+            stage: { type: string, description: For deal.stage_changed; empty for any stage }
+        conditions:
+          type: array
+          maxItems: 10
+          items:
+            type: object
+            properties:
+              field: { type: string, enum: [property_city, property_type, property_status, property_price, lead_source, lead_type, lead_status, inquiry_type, agent, deal_value, task_priority] }
+              op: { type: string, enum: [is, is_not, contains, gte, lte] }
+              value: { type: string }
+        actions:
+          type: array
+          minItems: 1
+          maxItems: 10
+          description: Text fields may use placeholders such as {lead_name}, {property_title} and {agent_name}.
+          items:
+            type: object
+            required: [type]
+            properties:
+              type: { type: string, enum: [assign_agent, create_task, set_status, add_note, send_email, chat_alert] }
+              mode: { type: string, enum: [property, round_robin, agent], description: assign_agent }
+              agents: { type: array, items: { type: integer }, description: assign_agent }
+              title: { type: string, description: create_task }
+              notes: { type: string, description: create_task }
+              priority: { type: string, description: create_task }
+              task_type: { type: string, description: create_task }
+              due_days: { type: integer, minimum: 0, maximum: 365, description: create_task }
+              target: { type: string, enum: [lead, inquiry, deal, task], description: set_status and add_note }
+              value: { type: string, description: set_status }
+              text: { type: string, description: add_note }
+              to: { type: string, enum: [agent, admin, custom], description: send_email }
+              email: { type: string, description: send_email with to=custom, comma separated }
+              subject: { type: string, description: send_email }
+              message: { type: string, description: send_email and chat_alert }
+              webhook: { type: string, description: chat_alert, an Easy Real Estate event webhook ID }
+    AutomationRule:
+      allOf:
+        - { $ref: "#/components/schemas/AutomationRuleInput" }
+        - type: object
+          properties:
+            id: { type: string }
+            recipe: { type: string }
+            created_at: { type: string, format: date-time }
+    AutomationRun:
+      type: object
+      properties:
+        id: { type: integer }
+        rule_id: { type: string }
+        rule_name: { type: string }
+        trigger_event: { type: string }
+        item_type: { type: string, enum: [lead, inquiry, deal, task, property] }
+        item_id: { type: integer }
+        item_label: { type: string }
+        status: { type: string, enum: [done, partial, failed] }
+        summary: { type: string }
+        created_at: { type: string, format: date-time }

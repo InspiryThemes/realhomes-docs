@@ -263,6 +263,8 @@ nav:
           - Typography: dashboard-typography.md
           - Styles: dashboard-styles.md
     - RealHomes CRM: realhomes-crm.md
+    - CRM Automations <span class='label'>New</span>: crm-automations.md
+    - WhatsApp Messages <span class='label'>New</span>: crm-whatsapp.md
     - Floating Features:
           - Compare Properties: compare-properties.md
           - Currency Switcher: currency-switcher.md

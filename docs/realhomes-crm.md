@@ -156,6 +156,7 @@ Manage all your leads with fields such as:
 - Lead Type  
 - Status  
 - Source  
+- Assigned Agent (from **RealHomes CRM v1.1.0**): the agent responsible for the lead. Pick it when adding or editing a lead, or let [CRM Automations](crm-automations.md) set it.  
 
 ![CRM Leads Dashboard](images/realhomes-crm/crm-leads-dashboard.png)
 
@@ -233,7 +234,7 @@ This feature is ideal for:
 ---
 
 ### 📝 Tasks
-A clear to-do manager for daily operations:
+A clear to-do manager for daily operations. From **RealHomes CRM v1.1.0**, a task can be linked to a **Lead** and an **Assigned Agent**, shown in the **Lead & Agent** column and in the task details. Tasks created by [CRM Automations](crm-automations.md) are linked for you.
 
 ![CRM Tasks Dashboard](images/realhomes-crm/crm-tasks-dashboard.png)
 
@@ -311,6 +312,38 @@ They can:
 - Access saved searches  
 - Manage task progress  
 - Send matched listings to clients  
+
+---
+
+## 💬 Step 7: Reply to Leads on WhatsApp
+
+From **RealHomes CRM v1.1.0**, a **Reply on WhatsApp** link appears wherever you work with a lead. Click it and WhatsApp opens a chat with the lead with your message already written. Nothing is sent until you press send, and you don't need a WhatsApp Business account.
+
+You'll find the link in:
+
+- The leads and inquiries lists.
+- The details of a lead, inquiry, deal or task.
+- The emails sent by [CRM Automations](crm-automations.md) recipes, and chat alerts about leads, inquiries and tasks.
+
+!!! success "RealHomes Settings"
+    <span class="nav-step">Dashboard</span> ➤ <span class="nav-step">RealHomes</span> ➤ <span class="nav-step">Settings</span> ➤ <span class="nav-step">CRM</span> ➤ <span class="nav-step">WhatsApp</span>
+
+| Setting | What it does |
+| --- | --- |
+| **Reply on WhatsApp Links** | Shows or hides the links everywhere. |
+| **Default Country Code** | Added to numbers typed without one, for example `1` for the US or `44` for the UK. Set this if your leads usually type local numbers. |
+| **Message** | The text that opens in the chat. You can use `{lead_name}`, `{agent_name}`, `{property_title}`, `{property_link}` and `{site_name}`. |
+
+!!! note
+    WhatsApp needs a country code. If a lead types a local number and no default country code is set, or the number isn't valid, the link isn't shown. The link uses the lead's **Mobile** number.
+
+To have the site send WhatsApp messages on its own, see [Automatic WhatsApp Messages](crm-whatsapp.md).
+
+---
+
+## ⚡ Step 8: Automate Your Follow-Ups
+
+From **RealHomes CRM v1.1.0**, [CRM Automations](crm-automations.md) can assign each inquiry to the right agent, create follow-up tasks, remind agents who haven't replied and post won deals in your team chat, all on their own. Start with a ready-made recipe in <span class="nav-step">RealHomes</span> ➤ <span class="nav-step">Settings</span> ➤ <span class="nav-step">CRM</span> ➤ <span class="nav-step">Automations</span>.
 
 ---
 
