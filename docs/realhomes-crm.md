@@ -334,6 +334,13 @@ You'll find the link in:
 | **Default Country Code** | Added to numbers typed without one, for example `1` for the US or `44` for the UK. Set this if your leads usually type local numbers. |
 | **Message** | The text that opens in the chat. You can use `{lead_name}`, `{agent_name}`, `{property_title}`, `{property_link}` and `{site_name}`. |
 
+**To set it up:**
+
+1. Set **Default Country Code** to your country's code.
+2. Change the **Message** if you like, then save.
+3. Open a lead in the CRM and click **Reply on WhatsApp**. WhatsApp opens with your message written.
+4. Read it, change it if needed and press send.
+
 !!! note
     WhatsApp needs a country code. If a lead types a local number and no default country code is set, or the number isn't valid, the link isn't shown. The link uses the lead's **Mobile** number.
 

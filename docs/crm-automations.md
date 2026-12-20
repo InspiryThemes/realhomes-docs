@@ -32,11 +32,22 @@ Recipes are ready-made rules for the jobs most agencies need. Click **Add** on a
 !!! tip
     The chat alerts in **Speed to lead** and **Deal won** use the first Slack, Microsoft Teams, Discord or Google Chat webhook on your site. Add one first in [Event Webhooks](event-webhooks.md#chat-alerts) if you'd like these alerts. Without one, the recipes are added without the chat step.
 
+!!! note
+    If that webhook also has the events **CRM inquiry added**, **CRM lead added**, **CRM task added** or **Contact, agent or tour form sent** ticked, one inquiry posts several messages in your chat. To get a single alert, untick them in [Event Webhooks](event-webhooks.md) and let the rule send it. A webhook needs at least one event, so keep one you want, such as **Property price changed**.
+
+### **Quick start**
+
+1. Click **Add** on **Speed to lead**.
+2. Open a property page in a private browser window and send the agent form with a test name.
+3. Come back, click **Refresh** beside **Run history** and check the result.
+4. Open the CRM to see the assigned lead and the new task.
+5. Delete the test lead, inquiry and task when you're done.
+
 ---
 
 ## Build Your Own Rule
 
-Click **Add rule** and fill in the three steps.
+Click **Add rule**, type a **Rule name** that tells you what it does, and fill in the three steps.
 
 ### **1. When**
 
@@ -57,7 +68,7 @@ The timed triggers are checked every 15 minutes, and each item is handled once p
 
 ### **2. Only if** (optional)
 
-Leave this empty to run the rule for every item, or add conditions so it runs only for some. All conditions must match.
+Leave this empty to run the rule for every item, or click **Add condition** so it runs only for some. All conditions must match.
 
 | Condition | Example |
 | --- | --- |
@@ -75,7 +86,7 @@ Text is matched without caring about capital letters. Property conditions use th
 
 ### **3. Then**
 
-Add one or more actions. They run in order.
+Choose an action and fill in its fields. Click **Add action** to add more. They run in order.
 
 | Action | What it does |
 | --- | --- |
@@ -87,7 +98,13 @@ Add one or more actions. They run in order.
 | **Send a chat alert** | Posts a message through one of your [Event Webhooks](event-webhooks.md). The first line is the bold title. |
 | **Send a WhatsApp message** | Sends one of your approved WhatsApp templates to the lead or the agent. Connect WhatsApp first, see [Automatic WhatsApp Messages](crm-whatsapp.md). |
 
-Click **Save rule**. Use the switch beside a rule to turn it off and on without deleting it.
+Click **Save rule**. The rule appears under **Your rules** and starts working at once.
+
+### **Change, pause or delete a rule**
+
+- **Switch:** turns the rule off and on without deleting it.
+- **Edit:** opens the rule so you can change it. Click **Save rule** when you're done, or **Cancel** to leave it as it was.
+- **Delete:** removes the rule. Its run history stays.
 
 ### **Placeholders**
 
@@ -127,6 +144,8 @@ Chat alerts about leads, inquiries and tasks get their own **Reply on WhatsApp**
 | **Done** | Every action worked. |
 | **Partly done** | Some actions worked. The details say which didn't, for example `No agent email`. |
 | **Failed** | No action worked. |
+
+If you turn on [WhatsApp delivery updates](crm-whatsapp.md#step-7-see-if-messages-were-delivered), each WhatsApp message also shows as delivered, read or failed. A message that fails later changes the run to **Partly done**.
 
 Click **Refresh** to see new runs. History is kept for 90 days.
 
