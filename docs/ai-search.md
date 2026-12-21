@@ -4,6 +4,8 @@
 
     **AI Search** is introduced in RealHomes {== **v5.1.0** ==} (Easy Real Estate **v3.1.0**).
 
+    From RealHomes **v5.2.0** (Easy Real Estate **v3.2.0**) the AI provider, API key and model are set on their own **AI** settings page, shared by every AI feature. Keys you saved before the update are kept.
+
 AI Search lets your visitors describe the home they want **in their own words**, for example:
 
 > *"3 bedroom villa in Miami with a pool under $900,000"*
@@ -45,24 +47,46 @@ After they search, RealHomes shows what the AI understood and the first matching
 
 ## Enable AI Search
 
-!!! success "RealHomes Settings"
-    <span class="nav-step">Dashboard</span> ➤ <span class="nav-step">RealHomes</span> ➤ <span class="nav-step">Settings</span> ➤ <span class="nav-step">Property Settings</span> ➤ <span class="nav-step">Property Search</span> ➤ <span class="nav-step">AI Search</span>
-
 ### **Quick Setup**
 
-1. Go to **Dashboard ➤ RealHomes ➤ Settings**, open the menu and click **Property Settings ➤ Property Search ➤ AI Search**.
-2. Set **AI Search** to **Enable**.
-3. Choose your **AI Provider**.
-4. Paste your **API Key** ([how to get one](#how-to-get-an-api-key)). Leave **Model** empty.
-5. Click **Save Changes**.
-6. Open your website and click the **AI search** button, or press the `/` key, to try it.
+=== "v5.2.0 and Later"
+
+    1. Go to **Dashboard ➤ RealHomes ➤ Settings** and click **AI** in the menu.
+    2. Choose your **AI Provider**.
+    3. Paste your **API Key** ([how to get one](#how-to-get-an-api-key)). Leave **Model** empty.
+    4. Click **Save Changes**.
+    5. Click **AI ➤ AI Search** in the menu and set **AI Search** to **Enable**.
+    6. Click **Save Changes**.
+    7. Open your website and click the **AI search** button, or press the `/` key, to try it.
+
+=== "v5.1.0"
+
+    1. Go to **Dashboard ➤ RealHomes ➤ Settings**, open the menu and click **Property Settings ➤ Property Search ➤ AI Search**.
+    2. Set **AI Search** to **Enable**.
+    3. Choose your **AI Provider**.
+    4. Paste your **API Key** ([how to get one](#how-to-get-an-api-key)). Leave **Model** empty.
+    5. Click **Save Changes**.
+    6. Open your website and click the **AI search** button, or press the `/` key, to try it.
 
 The sections below explain every option.
 
-![Enable AI Search and choose a provider](images/ai-search/ai-search-settings-enable-provider.png)
+---
 
-### **AI Search**
-Turn AI Search on or off. All the other options appear once it is enabled. (Default: Disable)
+## AI Provider Settings
+
+The provider, API key and model are shared by AI Search and the other AI features of RealHomes, so you set them once.
+
+=== "v5.2.0 and Later"
+
+    !!! success "RealHomes Settings"
+        <span class="nav-step">Dashboard</span> ➤ <span class="nav-step">RealHomes</span> ➤ <span class="nav-step">Settings</span> ➤ <span class="nav-step">AI</span>
+
+=== "v5.1.0"
+
+    !!! success "RealHomes Settings"
+        <span class="nav-step">Dashboard</span> ➤ <span class="nav-step">RealHomes</span> ➤ <span class="nav-step">Settings</span> ➤ <span class="nav-step">Property Settings</span> ➤ <span class="nav-step">Property Search</span> ➤ <span class="nav-step">AI Search</span>
+
+![Choose an AI provider](images/ai-search/ai-settings-provider.png)
 
 ### **AI Provider**
 Choose the company whose AI model will read your visitors' searches. You need an account and an API key from the provider you select. (Default: OpenAI)
@@ -150,6 +174,25 @@ An API key is a long secret code that lets your website use the provider's AI. C
 
 ### **Model**
 Leave this field empty to use the default model shown in the table above. A small, fast model is enough for search and costs less. Enter a different model name only if you want to use a specific one from your provider.
+
+---
+
+## AI Search Settings
+
+=== "v5.2.0 and Later"
+
+    !!! success "RealHomes Settings"
+        <span class="nav-step">Dashboard</span> ➤ <span class="nav-step">RealHomes</span> ➤ <span class="nav-step">Settings</span> ➤ <span class="nav-step">AI</span> ➤ <span class="nav-step">AI Search</span>
+
+=== "v5.1.0"
+
+    !!! success "RealHomes Settings"
+        <span class="nav-step">Dashboard</span> ➤ <span class="nav-step">RealHomes</span> ➤ <span class="nav-step">Settings</span> ➤ <span class="nav-step">Property Settings</span> ➤ <span class="nav-step">Property Search</span> ➤ <span class="nav-step">AI Search</span>
+
+![Enable AI Search](images/ai-search/ai-search-settings-enable.png)
+
+### **AI Search**
+Turn AI Search on or off. All the other AI Search options appear once it is enabled. (Default: Disable)
 
 ---
 
@@ -253,7 +296,7 @@ This is useful if you hide the floating button but still want visitors to find A
     Make sure **AI Search** is enabled and **Floating AI Search Button** is set to **Show**. If you use a cache plugin, clear the cache after changing these settings.
 
 !!! error "**Searches always show the quick search instead of AI results**"
-    Check that the **API Key** is correct and that your provider account has credit. Also check that you have not reached the **AI Requests per Day** limit. If `WP_DEBUG_LOG` is on, the exact reason is written to the `wp-content/debug.log` file.
+    Check that the **API Key** on the **AI** settings page is correct and that your provider account has credit. Also check that you have not reached the **AI Requests per Day** limit. If `WP_DEBUG_LOG` is on, the exact reason is written to the `wp-content/debug.log` file.
 
 !!! error "**The microphone button is missing**"
     Voice input needs **HTTPS** and a supported browser (Chrome, Edge or Safari).
