@@ -74,7 +74,7 @@ The sections below explain every option.
 
 ## AI Provider Settings
 
-The provider, API key and model are shared by AI Search and the other AI features of RealHomes, so you set them once.
+The provider, API key and model are shared by AI Search and the other AI features of RealHomes, such as the [AI Listing Writer](ai-listing-writer.md), so you set them once.
 
 === "v5.2.0 and Later"
 

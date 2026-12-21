@@ -145,6 +145,7 @@ nav:
           - Single Property (Modern): single-property-elementor-modern.md
           - Adding Property:
                 - Add New Property: add-property.md
+                - AI Listing Writer <span class='label'>New</span>: ai-listing-writer.md
                 - Property Settings: property-settings.md
                 - Measurement Unit Switcher: measurement-units.md
           - Agents:
