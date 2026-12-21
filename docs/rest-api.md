@@ -200,3 +200,4 @@ Errors come back as JSON with a code, a message and an HTTP status:
 
 - [Event Webhooks](event-webhooks.md): get told the moment a listing changes.
 - [RealHomes CRM API](realhomes-crm-api.md): leads, inquiries, deals, tasks and notes.
+- [MCP Server](mcp-server.md): connect AI assistants such as Claude to your listings and CRM.

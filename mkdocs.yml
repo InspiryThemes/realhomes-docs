@@ -172,6 +172,7 @@ nav:
                 - REST API: rest-api.md
                 - Event Webhooks: event-webhooks.md
                 - CRM API: realhomes-crm-api.md
+                - MCP Server <span class='label'>New</span>: mcp-server.md
           - New Fields Builder: new-fields-builder.md
           - Custom Meta Icons: custom-meta-icons.md
     - Property Listing & Archive Pages:
