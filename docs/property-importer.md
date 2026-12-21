@@ -18,8 +18,9 @@ The **RealHomes Property Importer** brings your listings into RealHomes from a f
 ## Install the Plugin
 
 1. Make sure **RealHomes** and **Easy Real Estate** are active and up to date.
-2. Install and activate **RealHomes Property Importer**.
-3. Open the importer:
+2. Go to **Dashboard ➤ RealHomes ➤ Plugins**.
+3. Find **RealHomes Property Importer**, click **Install Now**, then **Activate Now**.
+4. Open the importer:
 
 !!! success "Import Properties"
     <span class="nav-step">Dashboard</span> ➤ <span class="nav-step">Easy Real Estate</span> ➤ <span class="nav-step">Import Properties</span>
