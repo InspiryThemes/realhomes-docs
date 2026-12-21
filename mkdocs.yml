@@ -146,6 +146,7 @@ nav:
           - Adding Property:
                 - Add New Property: add-property.md
                 - AI Listing Writer <span class='label'>New</span>: ai-listing-writer.md
+                - Property Importer <span class='label'>New</span>: property-importer.md
                 - Property Settings: property-settings.md
                 - Measurement Unit Switcher: measurement-units.md
           - Agents:

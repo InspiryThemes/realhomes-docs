@@ -4,6 +4,8 @@ This section explains how to add a new property in the RealHomes theme using the
 
 To add a new property, go to **Dashboard → Easy Real Estate → New Property**
 
+To add many properties at once from a spreadsheet or a feed, use the [Property Importer](property-importer.md).
+
 ### **Add _Property Title_ and _Property Description_**
 
 ![Property Title & Description](images/add-content/title-and-description.png)
