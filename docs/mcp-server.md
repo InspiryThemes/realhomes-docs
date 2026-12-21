@@ -4,7 +4,7 @@
 
     The **MCP Server** is introduced in RealHomes {== **v5.2.0** ==} (Easy Real Estate **v3.2.0**, RealHomes CRM **v1.1.0**).
 
-The **MCP Server** connects AI assistants such as **Claude**, **Cursor** and **VS Code** to your website. Once connected, you can work with your listings and CRM by simply asking, for example:
+The **MCP Server** connects AI assistants such as **ChatGPT**, **Claude**, **Cursor** and **VS Code** to your website. Once connected, you can work with your listings and CRM by simply asking, for example:
 
 - *Which properties for sale have 4 or more bedrooms? Show the price of each.*
 - *Tell me everything about the Cap den Nice Villa.*
@@ -44,7 +44,8 @@ MCP (Model Context Protocol) is the open standard AI assistants use to connect t
 
 - **WordPress 6.9 or later.** The MCP Server uses the Abilities API added in WordPress 6.9.
 - **RealHomes REST API turned on**, in **Settings ➤ Miscellaneous ➤ Web Hooks**. It is on by default. See [REST API](rest-api.md).
-- **HTTPS.** Assistants sign in with an Application Password, and WordPress offers Application Passwords only on sites served over **https**.
+- **HTTPS.** Web apps such as ChatGPT and claude.ai only connect to sites served over **https**, and WordPress offers Application Passwords only on **https** sites too.
+- **A public website** for ChatGPT and claude.ai. They connect from the internet, so they can't reach a site that only runs on your computer.
 
 ---
 
@@ -64,6 +65,9 @@ Turn the server on or off. When it is off, no assistant can connect. (Default: D
 
 (Default: Read and edit)
 
+### **Sign In From Web Apps**
+Lets people connect apps such as ChatGPT and claude.ai by logging in to your website and clicking **Allow**, with no Application Password. Turn it off if you only want assistants that use Application Passwords. (Default: Enable)
+
 Click **Save Changes**.
 
 ---
@@ -80,7 +84,25 @@ So connect each assistant with the account of the person using it, and never sha
 
 ---
 
-## Connect an AI Assistant
+## Connect ChatGPT, claude.ai and Other Web Apps
+
+Apps that support **custom MCP connectors** sign in through your website, so there is no password to copy.
+
+1. Copy the **Server address** from **Settings ➤ AI ➤ MCP Server**, for example `https://yoursite.com/wp-json/ere/v1/mcp`.
+2. In the app, add a custom connector and paste the server address.
+3. The app opens your website. Log in if asked, check what the app will be able to do, and click **Allow**.
+
+You are sent back to the app, which is now connected with your account and your permissions.
+
+### **Disconnect an App**
+
+Go to **Dashboard ➤ Users ➤ Profile** and scroll to **Connected AI Apps**. It lists every app you allowed, with the date it connected and when it was last used. Click **Disconnect** to cut off an app straight away. Administrators can also disconnect apps from another user's profile.
+
+---
+
+## Connect With an Application Password
+
+Use this for **Claude Code**, **Claude Desktop**, **Cursor**, **VS Code** and other apps that send a sign-in header instead of opening your website.
 
 ### **Step 1: Create an Application Password**
 
@@ -149,6 +171,13 @@ Authorization: Basic YOUR_KEY
     - Check that **MCP Server** is enabled and saved.
     - Check that the site uses **https**. Application Passwords don't work without it.
 
+!!! error "**ChatGPT or claude.ai can't connect**"
+    - The site must use **https** and be reachable from the internet.
+    - Check that **Sign In From Web Apps** is enabled and saved.
+    - In **Settings ➤ Permalinks**, choose any structure except **Plain**.
+    - Security or firewall plugins must not block `/wp-json/` or `/.well-known/` addresses on your site.
+    - If you clicked **Cancel** by mistake, start the connection again from the app.
+
 !!! error "**The settings page says WordPress 6.9 or later is needed**"
     Update WordPress to the latest version.
 
@@ -165,4 +194,4 @@ Authorization: Basic YOUR_KEY
     The assistant only sees what your account can see. Agents and owners can read drafts of their own properties only.
 
 !!! tip "For developers"
-    Every tool is a WordPress ability in the `realhomes` and `realhomes-crm` categories, so the official [WordPress MCP Adapter](https://github.com/WordPress/mcp-adapter) can serve them too. The built-in server lives at `/wp-json/ere/v1/mcp`. Filters: `ere_mcp_enabled`, `ere_mcp_allows_changes`, `ere_mcp_tools` and `ere_mcp_instructions`.
+    Every tool is a WordPress ability in the `realhomes` and `realhomes-crm` categories, so the official [WordPress MCP Adapter](https://github.com/WordPress/mcp-adapter) can serve them too. The built-in server lives at `/wp-json/ere/v1/mcp`. Web apps sign in with OAuth 2.1 (authorization code with PKCE, dynamic client registration and refresh tokens); the discovery documents are at `/.well-known/oauth-protected-resource` and `/.well-known/oauth-authorization-server`. Filters: `ere_mcp_enabled`, `ere_mcp_allows_changes`, `ere_mcp_tools`, `ere_mcp_instructions`, `ere_mcp_oauth_enabled` and `ere_mcp_oauth_user_can_connect`.
