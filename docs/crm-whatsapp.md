@@ -157,7 +157,7 @@ Without this step, **Run history** shows only that WhatsApp accepted a message. 
 3. Copy the **Callback URL** and **Verify Token** shown under it.
 4. In your Meta app, open the **Configuration** page of the WhatsApp settings, paste both values and save.
 5. On the same page, subscribe to the **messages** field.
-6. Back in RealHomes, click **Check connection**, then send a test message. The result appears on the screen within a few seconds.
+6. Back in RealHomes, click **Check connection**, then send a test message. The result usually appears on the screen within a few seconds, but can take a minute or more.
 
 | In Run history | Meaning |
 | --- | --- |
