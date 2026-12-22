@@ -113,6 +113,7 @@ After activation:
 Configure CRM activity management:
 - **Task Types**
 - **Task Statuses**
+- **Finished Task Statuses**: the statuses that mean a task is done. Overdue task automations skip these tasks.
 - **Task Priorities**
 
 === "v4.5.1 and Later"

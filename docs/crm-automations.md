@@ -21,6 +21,8 @@ The screen has three parts: **Start from a recipe**, **Your rules** and **Run hi
 
 Recipes are ready-made rules for the jobs most agencies need. Click **Add** on a recipe and its rules appear under **Your rules**, switched on. You can change or switch off any of them afterwards.
 
+If your site uses its own names for deal stages or task statuses, **Deal won** and **Overdue task reminder** may be added switched off. Edit **Deal won** and pick your winning stage, or list your finished statuses in **CRM ➤ Tasks Settings ➤ Finished Task Statuses**, then switch the rule on.
+
 | Recipe | What it does |
 | --- | --- |
 | ⚡ **Speed to lead** | When an inquiry arrives, it is assigned to the listing agent, the agent gets an email with the buyer's details, a **Call back** task due today is created, and a chat alert is posted. |
@@ -60,11 +62,11 @@ Choose what starts the rule:
 | An inquiry is still new after some hours | An inquiry still has its first status (for example **New**) after the hours you set. |
 | A lead is still new after some hours | The same for leads. |
 | A deal moves to a stage | A deal moves to the stage you pick, or to any stage. |
-| A task becomes overdue | A task's due date has passed and its status isn't **Completed**, **Cancelled** or **Failed**. |
+| A task becomes overdue | A task's due date has passed and its status isn't one of your **Finished Task Statuses** in **CRM ➤ Tasks Settings** (**Completed**, **Cancelled** and **Failed** by default). |
 | A property is published | A listing goes live. |
 | A property price changes | A listing's price goes up or down. |
 
-The timed triggers are checked every 15 minutes, and each item is handled once per rule. They only count items added after the rule is saved, so switching on a rule never sends a pile of old reminders.
+The timed triggers are checked every 15 minutes, and each item is handled once per rule. They only count items added after the rule is switched on, so switching on a rule never sends a pile of old reminders.
 
 ### **2. Only if** (optional)
 
