@@ -27,7 +27,7 @@ https://your-site.com/wp-json/ere/v1/properties
     <span class="nav-step">Dashboard</span> ➤ <span class="nav-step">RealHomes</span> ➤ <span class="nav-step">Settings</span> ➤ <span class="nav-step">Miscellaneous</span> ➤ <span class="nav-step">Web Hooks</span>
 
 ### **RealHomes REST API**
-Lets apps and services read and manage listings at `/wp-json/ere/v1/`. Turn it off if you don't use any app that needs it. (Default: Enable)
+Lets apps and services read and manage listings at `/wp-json/ere/v1/`. It is off until you turn it on, so enable it here before you connect an app or make your first request. (Default: Disable)
 
 !!! note
     Turning the REST API off doesn't stop [Event Webhooks](event-webhooks.md), and administrators can still manage webhooks.

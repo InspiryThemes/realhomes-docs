@@ -19,9 +19,9 @@ It works in the property editor in WordPress and in the **Submit Property** form
 
 ## Before You Start
 
-The AI Listing Writer uses the same AI provider and API key as **AI Search**. If you already use AI Search, there is nothing more to set up.
+The AI Listing Writer uses the same AI provider and API key as **AI Search**. If you already use AI Search, your key is in place and you only need to [turn the writer on](#ai-listing-writer-settings).
 
-If you don't, set a provider and API key first:
+If you don't use AI Search, set a provider and API key first:
 
 !!! success "RealHomes Settings"
     <span class="nav-step">Dashboard</span> ➤ <span class="nav-step">RealHomes</span> ➤ <span class="nav-step">Settings</span> ➤ <span class="nav-step">AI</span>
@@ -42,7 +42,7 @@ AI Search itself can stay disabled. Each text costs a fraction of a cent, billed
 ![AI Listing Writer settings](images/ai-listing-writer/ai-listing-writer-settings-1.png)
 
 ### **AI Listing Writer**
-Turn the writer on or off. When it is off, the **Write with AI** box is removed from the property editor and the dashboard. (Default: Enable)
+Turn the writer on or off. When it is off, the **Write with AI** box doesn't appear in the property editor or the dashboard. Choose **Enable** and save to start using it. (Default: Disable)
 
 ### **Writing Model**
 Leave this field empty to use the model set on the **AI** page. That model is chosen for AI Search, where a small, fast model is enough.

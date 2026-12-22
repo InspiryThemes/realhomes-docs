@@ -317,7 +317,7 @@ They can:
 
 ## 💬 Step 7: Reply to Leads on WhatsApp
 
-From **RealHomes CRM v1.1.0**, a **Reply on WhatsApp** link appears wherever you work with a lead. Click it and WhatsApp opens a chat with the lead with your message already written. Nothing is sent until you press send, and you don't need a WhatsApp Business account.
+From **RealHomes CRM v1.1.0**, a **Reply on WhatsApp** link can appear wherever you work with a lead. Set **Reply on WhatsApp Links** to **Show** to turn it on. Click it and WhatsApp opens a chat with the lead with your message already written. Nothing is sent until you press send, and you don't need a WhatsApp Business account.
 
 You'll find the link in:
 
@@ -330,7 +330,7 @@ You'll find the link in:
 
 | Setting | What it does |
 | --- | --- |
-| **Reply on WhatsApp Links** | Shows or hides the links everywhere. |
+| **Reply on WhatsApp Links** | Shows or hides the links everywhere. (Default: Hide) |
 | **Default Country Code** | Added to numbers typed without one, for example `1` for the US or `44` for the UK. Set this if your leads usually type local numbers. |
 | **Message** | The text that opens in the chat. You can use `{lead_name}`, `{agent_name}`, `{property_title}`, `{property_link}` and `{site_name}`. |
 

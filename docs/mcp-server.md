@@ -43,7 +43,7 @@ MCP (Model Context Protocol) is the open standard AI assistants use to connect t
 ## Before You Start
 
 - **WordPress 6.9 or later.** The MCP Server uses the Abilities API added in WordPress 6.9.
-- **RealHomes REST API turned on**, in **Settings ➤ Miscellaneous ➤ Web Hooks**. It is on by default. See [REST API](rest-api.md).
+- **RealHomes REST API turned on**, in **Settings ➤ Miscellaneous ➤ Web Hooks**. It is off by default. See [REST API](rest-api.md).
 - **HTTPS.** Web apps such as ChatGPT and claude.ai only connect to sites served over **https**, and WordPress offers Application Passwords only on **https** sites too.
 - **A public website** for ChatGPT and claude.ai. They connect from the internet, so they can't reach a site that only runs on your computer.
 

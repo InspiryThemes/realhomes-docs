@@ -85,11 +85,13 @@ The message should reach your phone within a few seconds. Any blanks in the temp
 
 ## Step 4: Ask for Consent
 
-People must agree before you message them on WhatsApp. Once WhatsApp is connected, an optional checkbox appears on your contact, agent, inquiry and schedule a tour forms. It is never ticked in advance.
+People must agree before you message them on WhatsApp. Once WhatsApp is connected, you can add an optional checkbox to your contact, agent, inquiry and schedule a tour forms. It is never ticked in advance.
+
+In the same **WhatsApp** settings, set **Consent Checkbox on Forms** to **Show** and save.
 
 | Setting | What it does |
 | --- | --- |
-| **Consent Checkbox on Forms** | Shows or hides the checkbox. |
+| **Consent Checkbox on Forms** | Shows or hides the checkbox. (Default: Hide) |
 | **Consent Text** | The text beside it, for example "Send me updates about my inquiry on WhatsApp." |
 
 To check it, open a property page and look for the checkbox in the agent form.
