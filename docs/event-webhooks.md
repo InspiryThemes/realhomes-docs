@@ -74,7 +74,7 @@ Text typed by visitors in forms can't ping people (`@everyone`, `@here`) or add 
 | `property.published` | A property is published (also when a scheduled one goes live). |
 | `property.updated` | A published property is changed. |
 | `property.unpublished` | A published property is moved to draft, pending, private or trash. |
-| `property.price_changed` | The price of a property changes. Includes the old and new price. |
+| `property.price_changed` | The price of a published property changes. Includes the old and new price. |
 | `property.submitted` | A property is submitted for review (status **Pending**), for example from the frontend dashboard. |
 | `property.deleted` | A property is permanently deleted. |
 | `form.submitted` | The contact form, an agent or agency contact form, or a schedule a tour form is sent. |
@@ -227,7 +227,7 @@ No-code tools such as Make and Zapier don't need to check the signature. Keep th
 A delivery succeeds when the app answers with any `2xx` status within 10 seconds. Otherwise RealHomes tries again after **1 minute, 5 minutes, 30 minutes, 2 hours and 6 hours** (6 attempts in total). Each attempt is listed in the webhook's **Deliveries** with the reason it failed, for example `404 Not Found` or `Operation timed out`.
 
 - The `ping` from **Send test** is not retried.
-- A paused or deleted webhook receives nothing.
+- A paused or deleted webhook receives nothing, and its waiting retries are dropped.
 - In rare cases an app may receive the same event twice. Use the event `id` to skip one it has already handled.
 
 ---

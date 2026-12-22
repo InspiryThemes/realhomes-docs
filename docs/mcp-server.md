@@ -36,7 +36,7 @@ MCP (Model Context Protocol) is the open standard AI assistants use to connect t
 | List and search leads, inquiries, deals, tasks and notes | Add leads, deals, tasks and notes |
 | Get every detail of one lead, inquiry, deal or task | Update leads, inquiries, deals and tasks, for example their status, stage or agent |
 
-**Assistants can never publish or delete anything.** New properties are saved as drafts for you to review and publish. Updating a property never changes whether it is published.
+**Assistants can never publish or delete anything.** New properties are saved as drafts for you to review and publish. Updating a property never publishes it. If your site reviews edited properties, a published property that an agent changes goes back to **Pending**.
 
 ---
 

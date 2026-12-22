@@ -68,7 +68,9 @@ curl -u "username:abcd efgh ijkl mnop qrst uvwx" \
 | Add new locations, types or features | No | No, existing terms only | Yes |
 | Manage webhooks | No | No | Administrators |
 
-Password protected listings return an empty description to anyone who can't manage them.
+Password protected listings are left out for anyone who can't manage them. When a property's map is hidden, its `location` is `null` for them too.
+
+If your site sends edited properties back for review, a published listing that an agent changes through the API goes back to **Pending**, the same as in the dashboard.
 
 ---
 
@@ -143,7 +145,7 @@ The reply is the saved property with status `201 Created`.
 | `bedrooms`, `bathrooms`, `garages`, `year_built` | number | |
 | `reference` | text | The property ID shown on your site, such as `RH-1020`. |
 | `address`, `location` | text / object | `location` is `{ "lat": 25.76, "lng": -80.19, "zoom": 14 }`. |
-| `hide_map`, `featured` | true / false | |
+| `hide_map`, `featured` | true / false | With `hide_map` on, only users who can manage the property see its `location`. |
 | `types`, `statuses`, `cities`, `features` | list | Term IDs, slugs or names. |
 | `agents`, `agent_display`, `agency_id` | list / text / number | `agent_display`: `agent_info`, `my_profile_info` or `none`. |
 | `featured_image`, `images`, `attachments` | media | A media library ID, or a public image URL that RealHomes downloads for you. |
