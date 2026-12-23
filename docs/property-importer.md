@@ -177,7 +177,9 @@ Always update the import you already have. A **New Import** of the same file add
 
 The columns of your file can change order, and new ones can be added. The importer finds each column by its name. If the **Unique ID Column** is missing or has a new name, the import stops without changing anything, and you need to match the columns again.
 
-If you edit an imported property in WordPress, your edits stay until that listing changes in the file. Then the values from the file replace them. An empty cell never removes a value from a property.
+If you edit an imported property in WordPress, your edits stay until that listing changes in the file. Then the values from the file replace them. An empty cell never removes a value from a property, except for the price.
+
+If a listing no longer has a price, for example because it changed to **Price on Application**, its old price is removed from the property. Your website then shows your [Empty Price Text](price-format-settings.md) instead. If the price column is missing or every price in the file is empty at once, all prices stay as they are.
 
 ### **Automatic Sync**
 
