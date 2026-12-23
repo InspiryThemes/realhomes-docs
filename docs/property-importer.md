@@ -116,6 +116,8 @@ The column that never changes for a listing, such as its reference. The importer
 
 With **None, match by title and address**, a property is added again if its title or address changes.
 
+Each ID can be used only once in a file. If two rows have the same ID, the first one is imported and the importer tells you which row was left out.
+
 #### **Status of New Properties**
 **Published**, **Draft** or **Pending review**. Choose **Draft** if you want to check the properties before they go live. (Default: Published)
 
@@ -129,7 +131,7 @@ What happens to a property when its listing leaves the file or feed, for example
 - **Unpublish them** – the property becomes a draft.
 - **Move them to the trash** – the property goes to the trash.
 
-Only properties added by this import are touched. If a listing returns to the file, its property comes back too.
+Only properties added by this import are touched. If a listing returns to the file, its property comes back with the status it had before.
 
 #### **Images per Property**
 The most photos to import for each property, from 1 to 100. (Default: 20)
@@ -145,7 +147,7 @@ Shown for links only. See [Automatic Sync](#automatic-sync). (Default: Off)
 
 ![A finished import](images/property-importer/import-finished.png)
 
-You can close the page while the import runs. It continues in the background.
+You can close the page while the import runs. It continues in the background. To end it early, click **Stop**. The import stops after the property it is working on, and the properties already imported stay.
 
 If something could not be imported, such as a photo with a broken link, the importer shows the row and the reason. The property itself is still added when only a photo fails.
 
@@ -169,6 +171,11 @@ Always update the import you already have. A **New Import** of the same file add
 - **New listings** are added.
 - **Changed listings** are updated.
 - **Unchanged listings** are left alone, and their photos are not downloaded again.
+- **Photos that failed** are tried again on the next runs, up to five times in total. Until then, the property keeps the photos it had.
+- **Properties you moved to the trash** stay there. Restore a property to have it updated again.
+- **Properties you deleted permanently** are not added again. To add them again, edit the import and tick the box next to **Deleted Properties**.
+
+The columns of your file can change order, and new ones can be added. The importer finds each column by its name. If the **Unique ID Column** is missing or has a new name, the import stops without changing anything, and you need to match the columns again.
 
 If you edit an imported property in WordPress, your edits stay until that listing changes in the file. Then the values from the file replace them. An empty cell never removes a value from a property.
 
@@ -185,7 +192,7 @@ To check for changes right away, click **Run Now** on the **Import Properties** 
 
 ## Undo or Delete an Import
 
-- **Undo** – open the import and click **Undo This Import**. All its properties move to the trash, where you can restore them. This includes properties from every run of that import.
+- **Undo** – open the import and click **Undo This Import**. All its properties move to the trash, where you can restore them. This includes properties from every run of that import. **Automatic Sync** is turned off as well, so they don't come back on their own. If you run the import again, they are restored.
 - **Delete** – on the **Import Properties** page, click **Delete**. The import and its sync are removed, but its **properties stay** on your website.
 
 !!! warning "Undo before you delete"
@@ -240,6 +247,9 @@ Any XML or JSON file with a list of properties works. You match its fields in st
 
 !!! error "**The properties were added twice**"
     The file was imported with **New Import** instead of the existing import, or no **Unique ID Column** is set. Undo the second import, then choose a unique ID column in the first one.
+
+!!! error "**The file has more than 20,000 listings**"
+    One import reads the first 20,000 listings. Split the file into smaller ones and add an import for each. While a file is too long, no property is unpublished or moved to the trash for being missing from it.
 
 !!! error "**The agent is not set**"
     The importer doesn't create agents. Add the agent first, with the same name or email as in the file.
